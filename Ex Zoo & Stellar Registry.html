@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ex Zoo & Stellar Registry</title>
+<style>
+:root{--bg:#0b0a0f;--card:#15131c;--line:#2a2535;--gold:#d9b765;--gold2:#f3dca0;--txt:#f1ecf7;--mut:#9a93a8;--red:#ff6b81;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#2a1b3d 0,var(--bg) 60%);color:var(--txt);font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header{padding:56px 0 30px;text-align:center}
+.eyebrow{letter-spacing:.35em;font-size:11px;color:var(--gold);text-transform:uppercase;font-family:system-ui,sans-serif}
+h1{font-size:clamp(34px,6vw,60px);margin:14px 0 10px;font-weight:400;line-height:1.1}
+h1 em{color:var(--gold2);font-style:italic}
+.sub{color:var(--mut);max-width:560px;margin:0 auto;line-height:1.6}
+nav{display:flex;gap:8px;justify-content:center;margin:30px 0 8px;flex-wrap:wrap}
+nav button{font:600 13px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:none;color:var(--mut);border:1px solid var(--line);padding:11px 22px;border-radius:99px;cursor:pointer}
+nav button.on{color:#1a1204;background:linear-gradient(135deg,var(--gold2),var(--gold));border-color:transparent}
+h2{font-weight:400;font-size:26px;margin:34px 0 4px}
+.lead{color:var(--mut);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{background:linear-gradient(180deg,var(--card),#100e16);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.card:hover{border-color:var(--gold)}
+.em{font-size:54px;line-height:1}
+.card h3{margin:6px 0 0;font-weight:400;font-size:20px}
+.card p{margin:0;color:var(--mut);font-size:14px;line-height:1.5;flex:1}
+.price{font:600 18px system-ui,sans-serif;color:var(--gold2)}
+.btn{font:600 13px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;border:0;border-radius:12px;padding:12px 16px;cursor:pointer;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1204}
+.btn.ghost{background:none;color:var(--txt);border:1px solid var(--line)}
+.btn.dark{background:linear-gradient(135deg,#7b3fe4,#3b1a7a);color:#fff}
+.btn:disabled{opacity:.5;cursor:wait}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.feature{grid-template-columns:1fr}}
+.big{padding:28px}.big .em{font-size:72px}
+.mine{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:12px;background:#0f0d15;border:1px solid var(--line);border-radius:12px;padding:10px 12px;flex-wrap:wrap}
+.row b{font-weight:400;flex:1;min-width:120px}.row small{color:var(--mut);font-family:system-ui,sans-serif}
+.row .btn{padding:8px 12px}
+.empty{color:var(--mut);font-size:14px;font-style:italic}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:50px 0 40px;font-family:system-ui,sans-serif}
+.modal{position:fixed;inset:0;background:rgba(5,4,9,.82);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:calc(18px + env(safe-area-inset-top,0px)) 14px calc(18px + env(safe-area-inset-bottom,0px));z-index:20}
+.modal.open{display:flex}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:20px;width:100%;max-width:880px;padding:22px;display:grid;grid-template-columns:300px 1fr;gap:22px}
+@media(max-width:760px){.sheet{grid-template-columns:1fr}}
+label{display:block;font:600 12px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:12px 0 5px}
+input,textarea{width:100%;background:#0d0b13;border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:11px 12px;font:16px Georgia,serif}
+input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:0}
+textarea{resize:vertical;min-height:62px}
+.tot{display:flex;justify-content:space-between;align-items:center;margin:18px 0 12px;font-size:15px}
+.tot b{font:600 22px system-ui,sans-serif;color:var(--gold2)}
+.prev{background:#000;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.prev svg{display:block;width:100%;height:auto}
+.x{float:right;background:none;border:0;color:var(--mut);font-size:26px;cursor:pointer;line-height:1}
+.note{color:var(--mut);font-size:12px;margin-top:10px;font-family:system-ui,sans-serif}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.pv{grid-column:1/-1}
+.ok{color:#7be0a0;font:600 13px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Est. in the Digital Realm</div>
+  <h1>Name it. <em>Shame it.</em><br>Or make it eternal.</h1>
+  <p class="sub">Immortalise your ex as a very specific creature, or write a love story in the stars. Every purchase comes with a collectible certificate you can save and keep.</p>
+  <nav><button id="t-ex" class="on">Ex Zoo</button><button id="t-love">Lovers</button></nav>
+</header>
+
+<section id="s-ex">
+  <h2>The Ex Zoo</h2>
+  <p class="lead">Pick a creature. Give it their name. It lives in our registry forever.</p>
+  <div class="grid" id="exgrid"></div>
+</section>
+
+<section id="s-love" hidden>
+  <h2>For True Lovers</h2>
+  <p class="lead">Love deserves a sky. And if the sky falls, we have a plan.</p>
+  <div class="feature">
+    <div class="card big"><div class="em">⭐</div><h3>Digital Star in Your Name</h3><p>A star registered to you and your person, with a starlit certificate to treasure.</p><div class="price">NPR 1,500</div><button class="btn" id="buystar">Name a star</button></div>
+    <div class="card big"><div class="em">🕳️</div><h3>Collapse into a Black Hole</h3><p>Heartbreak happens. Turn your star into a black hole for NPR 500. Only stars you own can collapse.</p>
+      <div class="mine" id="mine"></div></div>
+  </div>
+</section>
+<footer>Demo store. No real payment is taken, and creatures live only in your digital imagination.<br>Prices in Nepali Rupees (NPR).</footer>
+</div>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+
+<script>
+const ITEMS={
+roach:{cat:'ex',name:'Cockroach',em:'🪳',price:99,desc:'Small, resilient, impossible to get rid of. Just like the memories.',th:{b:['#1a1208','#2f200d'],a:'#c9a24b',t:'#f2e6c8',lab:'Certificate of Official Infestation',sub:'A digital cockroach has been officially named',foot:'Ministry of Pests & Heartbreaks'}},
+donkey:{cat:'ex',name:'Donkey',em:'🫏',price:299,desc:'Stubborn. Loud. Occasionally carries your emotional baggage.',th:{b:['#ead9b5','#cfae78'],a:'#6b4423',t:'#3a2412',lab:'Certificate of Magnificent Stubbornness',sub:'A digital donkey has been officially named',foot:'Royal Society of Stubborn Beasts'}},
+chimp:{cat:'ex',name:'Chimpanzee',em:'🐒',price:399,desc:'Fascinating behaviour. Questionable decisions. Throws things.',th:{b:['#0e2818','#1e4d2d'],a:'#f5a623',t:'#fdf3dc',lab:'Primate Registry Certificate',sub:'A digital chimpanzee has been officially named',foot:'Jungle Bureau of Monkey Business'}},
+poop:{cat:'ex',name:'Poop',em:'💩',price:499,desc:'The premium tier. Maximum symbolism, minimum subtlety.',th:{b:['#3b2412','#5f3b19'],a:'#ffd45e',t:'#fff1cf',lab:'Order of the Golden Turd',sub:'A premium digital poop has been officially named',foot:'Grand Chancellery of Waste & Closure'}},
+star:{cat:'love',name:'Star',em:'⭐',price:1500,th:{b:['#040716','#17205a'],a:'#e8c872',t:'#f6f1dd',lab:'Stellar Registry Certificate',sub:'A digital star has been named in the names of',foot:'Observatory of Eternal Devotion'}},
+hole:{cat:'love',name:'Black Hole',em:'🕳️',price:500,th:{b:['#000000','#16052a'],a:'#b886ff',t:'#efe3ff',lab:'Certificate of Singularity',sub:'This star has collapsed into a black hole',foot:'Bureau of Cosmic Closure'}}
+};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>'NPR '+n.toLocaleString('en-US');
+let stars=[];
+try{stars=JSON.parse(localStorage.getItem('stars')||'[]')}catch(e){stars=[]}
+function saveStars(){try{localStorage.setItem('stars',JSON.stringify(stars))}catch(e){}}
+
+// tabs
+function tab(k){$('#s-ex').hidden=k!=='ex';$('#s-love').hidden=k!=='love';$('#t-ex').classList.toggle('on',k==='ex');$('#t-love').classList.toggle('on',k==='love')}
+$('#t-ex').onclick=()=>tab('ex');$('#t-love').onclick=()=>tab('love');
+
+// shop
+$('#exgrid').innerHTML=['roach','donkey','chimp','poop'].map(k=>{const i=ITEMS[k];return `<div class="card"><div class="em">${i.em}</div><h3>${i.name}</h3><p>${i.desc}</p><div class="price">${fmt(i.price)}</div><button class="btn" data-k="${k}">Name it</button></div>`}).join('');
+$('#exgrid').onclick=e=>{const k=e.target.dataset.k;if(k)openBuy(k)};
+$('#buystar').onclick=()=>openBuy('star');
+function renderMine(){
+  const m=$('#mine');
+  if(!stars.length){m.innerHTML='<div class="empty">You have no stars yet. Name one first.</div>';return}
+  m.innerHTML=stars.map((s,i)=>`<div class="row"><span>${s.hole?'🕳️':'⭐'}</span><b>${esc(s.name)}<br><small>${s.hole?'Black hole':'Star'} · ${esc(s.serial)}</small></b>${s.hole?`<button class="btn ghost" data-v="${i}">Certificate</button>`:`<button class="btn dark" data-c="${i}">Collapse · NPR 500</button>`}</div>`).join('');
+}
+$('#mine').onclick=e=>{
+  if(e.target.dataset.c!==undefined)openBuy('hole',+e.target.dataset.c);
+  if(e.target.dataset.v!==undefined){const s=stars[+e.target.dataset.v];showDone('hole',s.name,s.owner,s.msg,s.serial,s.date)}
+};
+
+// certificate
+function rnd(seed){let x=seed;return()=>((x=(x*9301+49297)%233280)/233280)}
+function cert(k,d){
+  const i=ITEMS[k],t=i.th,r=rnd([...d.serial].reduce((a,c)=>a+c.charCodeAt(0),7));
+  let deco='';
+  if(k==='star'||k==='hole'){for(let n=0;n<70;n++)deco+=`<circle cx="${r()*1200|0}" cy="${r()*850|0}" r="${(r()*1.8+.4).toFixed(1)}" fill="#fff" opacity="${(r()*.7+.2).toFixed(2)}"/>`}
+  if(k==='hole'){deco+=[330,270,210,150].map((w,j)=>`<ellipse cx="600" cy="430" rx="${w*1.6}" ry="${w*.45}" fill="none" stroke="${t.a}" stroke-width="${2+j}" opacity="${.08+j*.05}" transform="rotate(-12 600 430)"/>`).join('')+`<circle cx="600" cy="430" r="110" fill="#000" opacity=".9"/>`}
+  if(k==='star'){deco+=`<path d="M600 250l22 70 70 22-70 22-22 70-22-70-70-22 70-22z" fill="${t.a}" opacity=".12"/>`}
+  if(i.cat==='ex'){for(let n=0;n<9;n++)deco+=`<text x="${80+r()*1040|0}" y="${120+r()*620|0}" font-size="${60+r()*60|0}" opacity=".07" transform="rotate(${r()*60-30|0} 600 425)">${i.em}</text>`}
+  const nm=d.name||'(unnamed)',fs=Math.max(38,92-nm.length*2.6|0);
+  const sub=k==='hole'?'Formerly the star':t.sub.length?'':'';
+  const role=k==='star'?'':'';
+  const line2=k==='star'?'Registered to '+esc(d.owner||'two true lovers'):k==='hole'?'Collapsed by '+esc(d.owner||'a heartbroken lover'):'Registered by '+esc(d.owner||'an anonymous heart');
+  const msg=d.msg?`<text x="600" y="610" text-anchor="middle" font-size="26" font-style="italic" fill="${t.t}" opacity=".85">“${esc(d.msg)}”</text>`:'';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" width="1200" height="850" font-family="Georgia,'Times New Roman',serif">
+<defs><linearGradient id="g${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${t.b[0]}"/><stop offset="1" stop-color="${t.b[1]}"/></linearGradient></defs>
+<rect width="1200" height="850" fill="url(#g${k})"/>${deco}
+<rect x="30" y="30" width="1140" height="790" fill="none" stroke="${t.a}" stroke-width="5"/>
+<rect x="48" y="48" width="1104" height="754" fill="none" stroke="${t.a}" stroke-width="1.5" opacity=".7"/>
+<g fill="${t.a}" font-size="34" text-anchor="middle"><text x="80" y="95">✦</text><text x="1120" y="95">✦</text><text x="80" y="780">✦</text><text x="1120" y="780">✦</text></g>
+<text x="600" y="130" text-anchor="middle" font-size="22" letter-spacing="8" fill="${t.a}">${esc(t.foot.toUpperCase())}</text>
+<text x="600" y="215" text-anchor="middle" font-size="56" fill="${t.t}">${esc(t.lab)}</text>
+<line x1="330" y1="245" x2="870" y2="245" stroke="${t.a}" stroke-width="2"/>
+${k==='hole'?'':`<text x="600" y="330" text-anchor="middle" font-size="90">${i.em}</text>`}
+<text x="600" y="${k==='hole'?330:395}" text-anchor="middle" font-size="26" letter-spacing="2" fill="${t.t}" opacity=".9">${esc(t.sub)}</text>
+<text x="600" y="${k==='hole'?470:500}" text-anchor="middle" font-size="${fs}" font-weight="bold" fill="${t.a}">${esc(nm)}</text>
+<text x="600" y="${k==='hole'?580:560}" text-anchor="middle" font-size="28" fill="${t.t}">${line2}</text>
+${msg}
+<line x1="140" y1="715" x2="420" y2="715" stroke="${t.a}" stroke-width="1.5"/>
+<text x="280" y="745" text-anchor="middle" font-size="18" fill="${t.t}" opacity=".8">Registrar of the Digital Realm</text>
+<text x="280" y="700" text-anchor="middle" font-size="30" font-style="italic" fill="${t.a}">Ex Zoo Registry</text>
+<circle cx="1000" cy="705" r="52" fill="none" stroke="${t.a}" stroke-width="3"/><circle cx="1000" cy="705" r="44" fill="${t.a}" opacity=".15"/>
+<text x="1000" y="725" text-anchor="middle" font-size="52">${i.em}</text>
+<text x="600" y="715" text-anchor="middle" font-size="18" fill="${t.t}" opacity=".8">No. ${esc(d.serial)}</text>
+<text x="600" y="745" text-anchor="middle" font-size="18" fill="${t.t}" opacity=".8">${esc(d.date)}</text>
+</svg>`;
+}
+
+// modal
+let cur=null;
+function today(){return new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
+function serial(){return 'EZ-'+Math.random().toString(36).slice(2,8).toUpperCase()}
+function openBuy(k,si){
+  const i=ITEMS[k];
+  cur={k,si,serial:serial(),date:today()};
+  const hole=k==='hole',star=k==='star',src=hole?stars[si]:null;
+  const lab=hole?'Star being collapsed':star?'Star name (e.g. Asha & Ravi)':"Your ex's name";
+  $('#sheet').innerHTML=`<div><button class="x" id="cl" aria-label="Close">×</button>
+  <div class="eyebrow">${hole?'Collapse a star':i.name}</div><h2 style="margin-top:8px">${i.em} ${hole?'Make it a black hole':star?'Name your star':'Name your '+i.name.toLowerCase()}</h2>
+  <label for="f-n">${lab}</label><input id="f-n" maxlength="28" value="${hole?esc(src.name):''}" ${hole?'readonly':''} placeholder="${star?'Two names, one sky':'Their name'}">
+  <label for="f-o">${hole?'Your name (optional)':'From (your name, optional)'}</label><input id="f-o" maxlength="28" value="${hole?esc(src.owner||''):''}">
+  <label for="f-m">Message (optional)</label><textarea id="f-m" maxlength="70" placeholder="${hole?'Some loves go supernova.':star?'Forever, in light.':'Thanks for the memories.'}"></textarea>
+  <div class="tot"><span>Total</span><b>${fmt(i.price)}</b></div>
+  <button class="btn" id="pay" style="width:100%">Pay ${fmt(i.price)}</button>
+  <div class="note">Demo checkout. Nobody is actually charged.</div></div>
+  <div><div class="prev" id="pv"></div></div>`;
+  $('#modal').classList.add('open');
+  const upd=()=>{cur.name=$('#f-n').value.trim();cur.owner=$('#f-o').value.trim();cur.msg=$('#f-m').value.trim();$('#pv').innerHTML=cert(k,cur)};
+  ['#f-n','#f-o','#f-m'].forEach(s=>$(s).oninput=upd);upd();
+  $('#cl').onclick=close;
+  $('#pay').onclick=()=>{
+    if(!cur.name){$('#f-n').focus();return}
+    $('#pay').disabled=true;$('#pay').textContent='Processing…';
+    setTimeout(()=>{
+      if(k==='star'){stars.unshift({name:cur.name,owner:cur.owner,msg:cur.msg,serial:cur.serial,date:cur.date,hole:false})}
+      if(k==='hole'){const s=stars[si];s.hole=true;s.serial=cur.serial;s.date=cur.date;s.msg=cur.msg||s.msg;s.owner=cur.owner}
+      saveStars();renderMine();showDone(k,cur.name,cur.owner,cur.msg,cur.serial,cur.date);
+    },900);
+  };
+}
+function close(){$('#modal').classList.remove('open')}
+$('#modal').onclick=e=>{if(e.target.id==='modal')close()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+function showDone(k,name,owner,msg,ser,date){
+  const d={name,owner,msg,serial:ser,date};
+  $('#sheet').innerHTML=`<div class="pv"><button class="x" id="cl" aria-label="Close">×</button><div class="ok">✓ Registered · ${esc(ser)}</div>
+  <h2 style="margin:6px 0 14px">Your certificate is ready</h2><div class="prev" id="pv">${cert(k,d)}</div>
+  <div class="acts" style="margin-top:16px"><button class="btn" id="dl">Download certificate (PNG)</button><button class="btn ghost" id="dn">Done</button></div>
+  <div class="note" id="msg">${k==='star'?'Your star is saved on the Lovers tab. If it ever hurts, you know where to find the black hole option.':''}</div></div>`;
+  $('#modal').classList.add('open');
+  $('#cl').onclick=close;$('#dn').onclick=close;
+  $('#dl').onclick=()=>download(k,d);
+}
+async function download(k,d){
+  const note=$('#msg');
+  try{
+    const dl=await claude.use('downloads');
+    if(!dl){note.textContent='Saving is not available in this view. Open the page in claude.ai to download, or take a screenshot of the certificate.';return}
+    const svg=cert(k,d),img=new Image();
+    await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
+    const c=document.createElement('canvas');c.width=2400;c.height=1700;
+    c.getContext('2d').drawImage(img,0,0,2400,1700);
+    const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+    await dl.save({filename:'certificate-'+d.serial+'.png',data:blob});
+    note.textContent='Saved. Frame it, or send it to your ex.';
+  }catch(e){note.textContent=e&&e.code==='declined'?'Download cancelled.':'Could not save the certificate. Try again.'}
+}
+renderMine();
+</script>
+</body>
+</html>
